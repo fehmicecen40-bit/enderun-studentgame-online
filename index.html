@@ -58,6 +58,13 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
 #hud .brand{color:#d8edb6;font-size:clamp(12px,1.5vw,17px)}#hud .small{color:#c1ceba}
 #hud .bottom{gap:12px}#hud .help{max-width:400px}
 #mobile{position:absolute;z-index:3;bottom:16px}
+#fullscreen-btn{position:absolute;z-index:6;right:16px;top:16px;width:44px;height:44px;display:grid;place-items:center;border:1px solid #d6e8c04d;border-radius:12px;background:#101a18d9;color:#d8edb6;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 8px 24px #0004;transition:background .2s,transform .2s}
+#fullscreen-btn:hover{background:#26372bd9;transform:scale(1.04)}
+#fullscreen-btn:focus-visible{outline:3px solid #b2d878;outline-offset:3px}
+#fullscreen-btn[aria-label="Tam ekrandan çık"]{background:#26372bea}
+.game-shell:fullscreen,.game-shell:-webkit-full-screen{width:100vw;height:100vh;min-height:100vh;max-height:none;border:0;border-radius:0}
+.game-shell:fullscreen #hud,.game-shell:-webkit-full-screen #hud{padding:clamp(13px,2vw,24px)}
+@media(max-width:430px){#fullscreen-btn{right:10px;top:10px;width:40px;height:40px}}
 #overlay{position:absolute;z-index:4;background:linear-gradient(#07110db0,#07110d8c);padding:16px}
 #overlay .modal{max-width:510px;padding:clamp(20px,4vw,32px);border-color:#d1e5ab4d;border-radius:21px;background:linear-gradient(145deg,#293b2e,#17231c);box-shadow:0 25px 90px #000b}
 #overlay h1{color:#d4eaa9;font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em}
@@ -90,6 +97,7 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
  <section class="section" id="oyun" aria-labelledby="game-title">
   <div class="section-head"><div><div class="eyebrow">Kontroller sende, gökyüzü senin</div><h2 id="game-title">Savunma başlasın.</h2></div><p class="section-intro">Hazır olduğunda oyuna başla. 20 UFO'yu vurmadan önce üç canını da tüketme!</p></div>
   <div class="game-shell">
+ <button id="fullscreen-btn" type="button" aria-label="Tam ekrana geç" title="Tam ekrana geç"><span aria-hidden="true">⛶</span></button>
 <div id="game"></div>
 <div id="hud">
  <div class="top"><div class="panel"><div class="brand">🥬 YAPRAK SARMA SAVUNMASI</div><div class="small">GÖKYÜZÜNÜ KORU</div></div>
@@ -158,6 +166,35 @@ function updateHud(){document.querySelector('#kills').textContent=kills+' / 20';
 function endGame(win){running=false;ended=true;document.querySelector('#overlay').style.display='grid';document.querySelector('#overlay h1').innerHTML=win?'DÜNYA KURTULDU!':'UÇAK DÜŞTÜ!';document.querySelector('.sub').textContent=win?'20 UFO’yu yaprak sarmalarıyla indirdin. Dünya mutfağı ve gezegeni kurtuldu!':'Lazerler uçağını düşürdü. Bir tur daha deneyip istilayı durdur!';document.querySelector('.rules').innerHTML='<div class="rule"><b>'+kills+'/20</b>İmha</div><div class="rule"><b>'+health+'/3</b>Kalan can</div><div class="rule"><b>🥬</b>Sarma gücü</div>';document.querySelector('#start').textContent='TEKRAR OYNA'}
 function reset(){for(let arr of [enemies,shots,lasers,particles])for(let o of arr)scene.remove(o.obj||o);enemies=[];shots=[];lasers=[];particles=[];kills=0;health=3;spawnTimer=1;fireCooldown=0;plane.position.set(0,-1.8,7);updateHud();running=true;ended=false;document.querySelector('#overlay').style.display='none'}
 document.querySelector('#start').addEventListener('click',reset);
+const gameShell=document.querySelector('.game-shell');
+const fullscreenBtn=document.querySelector('#fullscreen-btn');
+async function toggleFullscreen(){
+ try{
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+   if(document.exitFullscreen)await document.exitFullscreen();
+   else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+  }else{
+   if(gameShell.requestFullscreen)await gameShell.requestFullscreen();
+   else if(gameShell.webkitRequestFullscreen)gameShell.webkitRequestFullscreen();
+  }
+ }catch(error){
+  fullscreenBtn.setAttribute('title','Tam ekran desteklenmiyor');
+ }
+}
+function syncFullscreenButton(){
+ const active=document.fullscreenElement===gameShell||document.webkitFullscreenElement===gameShell;
+ fullscreenBtn.setAttribute('aria-label',active?'Tam ekrandan çık':'Tam ekrana geç');
+ fullscreenBtn.setAttribute('title',active?'Tam ekrandan çık':'Tam ekrana geç');
+ fullscreenBtn.querySelector('span').textContent=active?'×':'⛶';
+ requestAnimationFrame(()=>{
+  camera.aspect=mount.clientWidth/mount.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(mount.clientWidth,mount.clientHeight);
+ });
+}
+fullscreenBtn.addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',syncFullscreenButton);
+document.addEventListener('webkitfullscreenchange',syncFullscreenButton);
 let last=performance.now();
 function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000,.04);last=now;
 if(running){
