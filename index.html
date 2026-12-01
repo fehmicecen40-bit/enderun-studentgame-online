@@ -41,7 +41,7 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
 .eyebrow{display:flex;align-items:center;gap:10px;color:var(--leaf);font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:1px;background:var(--leaf)}
 .hero h1{max-width:620px;margin:19px 0 17px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(50px,7vw,86px);font-weight:500;line-height:.96;letter-spacing:-.055em;color:var(--ink)}
 .hero h1 em{color:var(--leaf);font-weight:500}.hero-copy{max-width:460px;margin:0;color:var(--muted);font-size:16px;line-height:1.75}
-.hero-actions{display:flex;align-items:center;gap:19px;margin-top:29px}.hero-cta{padding:15px 23px;font-size:14px}.hero-note{color:#879187;font-size:11px;line-height:1.5}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:29px}.hero-cta,.hero-download{padding:15px 21px;font-size:14px}.hero-download{display:inline-flex;align-items:center;gap:9px;border:1px solid #b2d87855;border-radius:999px;background:#ffffff08;color:var(--ink);font-weight:800;text-decoration:none;transition:transform .2s,background .2s}.hero-download:hover{transform:translateY(-2px);background:#ffffff14}.hero-note{color:#879187;font-size:11px;line-height:1.5}
 .hero-art{position:relative;min-height:390px;display:grid;place-items:center;overflow:hidden;border:1px solid #aeb99524;border-radius:25px;background:radial-gradient(ellipse at 50% 70%,#324b35 0%,#1d3024 37%,#17241d 72%);box-shadow:0 24px 80px #0003}
 .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #c2d89d1a;border-radius:50%;width:310px;height:310px}.hero-art:after{width:420px;height:420px}
 .orbit{position:absolute;width:480px;height:140px;border:1px solid #d5e0bb32;border-radius:50%;transform:rotate(-25deg)}
@@ -84,7 +84,7 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
 </header>
 <main>
  <section class="hero" aria-labelledby="hero-title">
-  <div><div class="eyebrow">Dünya'nın en lezzetli savunması</div><h1 id="hero-title">Galaktik lezzet.<br><em>Dünya'ya emanet.</em></h1><p class="hero-copy">UFO istilasına karşı son savunma hattı sensin. Uçağını kaldır, yaprak sarmalarını hazırla ve gökyüzünü uzaylılardan temizle.</p><div class="hero-actions"><a class="hero-cta" href="#oyun">Göreve başla <span aria-hidden="true">→</span></a><span class="hero-note">Ücretsiz oyna<br>Kurulum gerekmez</span></div></div>
+  <div><div class="eyebrow">Dünya'nın en lezzetli savunması</div><h1 id="hero-title">Galaktik lezzet.<br><em>Dünya'ya emanet.</em></h1><p class="hero-copy">UFO istilasına karşı son savunma hattı sensin. Uçağını kaldır, yaprak sarmalarını hazırla ve gökyüzünü uzaylılardan temizle.</p><div class="hero-actions"><a class="hero-cta" href="#oyun">Göreve başla <span aria-hidden="true">→</span></a><a class="hero-download" href="https://github.com/fehmicecen40-bit/enderun-studentgame-online/archive/refs/heads/main.zip" title="Oyun dosyalarını ZIP olarak indir">Oyunu indir <span aria-hidden="true">↓</span></a><span class="hero-note">Ücretsiz oyna<br>ZIP paketi · İnternet gerekir</span></div></div>
   <div class="hero-art" role="img" aria-label="Uzayda Dünya'yı korumaya hazırlanan savaş uçağı"><div class="orbit"></div><div class="planet"></div><div class="ship" aria-hidden="true">✈</div><span class="art-caption">DÜNYA SAVUNMA HATTI · 01</span></div>
  </section>
  <section class="section" id="oyun" aria-labelledby="game-title">

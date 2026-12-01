@@ -1,18 +1,23 @@
-# ENDERUN PRO GAMES — Yaprak Sarma Savunması
+# Yaprak Sarma Savunması
 
-Tarayıcıda oynanabilen kule savunma oyunu.
+UFO istilasına karşı yaprak sarma fırlattığın, tarayıcıda çalışan bir uzay oyunu. 20 UFO'yu imha et ve üç canını koru.
 
-## Oynanış
-- Böcekler patikadan ilerler.
-- Kule Kur düğmesine basıp yol dışındaki boş bir yere dokun.
-- Kuleler menzillerindeki böceklere saldırır.
-- Böcekleri durdurdukça altın kazanırsın; dalga bitince bonus gelir.
-- Can sıfırlanınca oyun biter.
+## Oynama
 
-## Çalıştırma
-`index.html` dosyasını tarayıcıda aç.
+- `W`, `A`, `S`, `D` veya ok tuşlarıyla uçağı hareket ettir.
+- `Space` tuşuna basılı tut veya fareye tıkla; mobilde ekrandaki tuşları kullan.
+- Lazerlerden kaç ve 20 UFO'yu imha et.
 
-## GitHub Pages
-Repository Settings → Pages → Deploy from a branch → `main` / `/(root)` seç.
+## İndirilen kopyayı çalıştırma
 
-Not: Bu proje, konuşmada verilen oyun fikrinden hazırlanmış başlangıç prototipidir. Önceki mesajda adı geçen ZIP dosyası bu sohbette mevcut değildi.
+ZIP paketini çıkarıp klasörde bir yerel web sunucusu başlat. Örneğin Python kuruluysa klasörde şu komutu çalıştır:
+
+```sh
+python -m http.server 8000
+```
+
+Ardından `http://localhost:8000` adresini aç. Oyun Three.js'i jsDelivr üzerinden yüklediğinden internet bağlantısı gerekir.
+
+## Canlı sürüm
+
+https://fehmicecen40-bit.github.io/enderun-studentgame-online/
