@@ -21,3 +21,7 @@ Ardından `http://localhost:8000` adresini aç. Oyun Three.js'i jsDelivr üzerin
 ## Canlı sürüm
 
 https://fehmicecen40-bit.github.io/enderun-studentgame-online/
+
+## Şifre ekranı hakkında
+
+GitHub Pages statik barındırma sunar. Bu nedenle oyun şifresi ekranı yalnızca basit bir istemci tarafı engelidir; gerçek erişim kontrolü veya gizli içerik koruması sağlamaz. Hassas ya da başka yerlerde kullanılan bir şifreyi bu sitede kullanma.

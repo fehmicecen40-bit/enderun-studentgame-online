@@ -82,14 +82,41 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
 @media(max-width:760px){.site-header{height:68px;padding:0 19px}.site-nav{gap:13px}.site-nav>a:not(.nav-cta){display:none}.nav-cta{padding:10px 14px}.hero{padding:47px 20px 48px;grid-template-columns:1fr;gap:32px}.hero h1{font-size:clamp(55px,13vw,78px)}.hero-copy{font-size:14px}.hero-art{min-height:300px}.ship{font-size:145px}.section{padding:38px 20px 45px}.section-head{display:block}.section-intro{margin-top:11px}.game-shell{height:68vh;min-height:430px;max-height:590px;border-radius:15px}#hud .bottom{align-items:flex-end}#hud .help{max-width:210px;font-size:10px}.how-grid{grid-template-columns:1fr;gap:9px}.how-card{padding:16px;display:grid;grid-template-columns:30px 1fr;column-gap:10px}.how-icon{grid-row:span 2}.how-card h3{margin:1px 0 5px}.mission{margin:0 20px 44px;padding:20px;align-items:flex-start;flex-direction:column}.mission .score{width:100%;justify-content:space-between}.site-footer{padding:20px;gap:10px;font-size:9px}}
 @media(max-width:430px){.site-brand{font-size:12px}.brand-mark{width:35px;height:35px}.hero-art{min-height:260px}.game-shell{min-height:410px}.stats{gap:5px}.stat{min-width:66px!important}.rules{gap:5px}.rule{font-size:10px!important}.rule b{font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+.access-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 20%,#344b304a,transparent 45%),#101812}
+.access-gate[hidden]{display:none}
+.access-card{width:min(420px,100%);padding:32px 26px;border:1px solid #b2d87845;border-radius:22px;background:linear-gradient(145deg,#293b2e,#17231c);text-align:center;box-shadow:0 25px 90px #0009}
+.access-card .brand-mark{margin:0 auto 18px;width:54px;height:54px;font-size:27px}
+.access-card h1{margin:0 0 9px;color:var(--ink);font:500 34px/1.1 Georgia,"Times New Roman",serif}
+.access-card p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.6}
+.access-form{display:grid;gap:12px}
+.access-form input{width:100%;padding:13px 15px;border:1px solid #d6e8c044;border-radius:11px;background:#0d1712;color:var(--ink);font:inherit}
+.access-form input:focus{outline:2px solid var(--leaf);outline-offset:2px}
+.access-form button{background:var(--leaf);box-shadow:0 8px 30px #b2d87830}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.access-error{min-height:19px;color:#ffaaa0;font-size:12px}
+.access-warning{display:block;margin-top:16px;color:#aab5a5;font-size:10px;line-height:1.5}
 </style>
 </head>
 <body>
-<header class="site-header">
+<section class="access-gate" id="access-gate" role="dialog" aria-modal="true" aria-labelledby="access-title">
+ <div class="access-card">
+  <div class="brand-mark" aria-hidden="true">🥬</div>
+  <h1 id="access-title">Oyuna giriş</h1>
+  <p>Devam etmek için oyun şifresini gir.</p>
+  <form class="access-form" id="access-form">
+   <label for="access-password" class="visually-hidden">Oyun şifresi</label>
+   <input id="access-password" name="password" type="password" autocomplete="current-password" placeholder="Oyun şifresi" required autofocus>
+   <button type="submit">Giriş yap</button>
+   <div class="access-error" id="access-error" role="status" aria-live="polite"></div>
+  </form>
+  <small class="access-warning">Bu sayfa herkese açık; şifre ekranı yalnızca basit bir giriş engelidir, güvenli erişim kontrolü değildir.</small>
+ </div>
+</section>
+<header class="site-header" inert>
  <a class="site-brand" href="#" aria-label="eenderun.ogrencitasarim.online — Yaprak Sarma Savunması ana sayfa"><span class="brand-mark">🥬</span><span class="brand-name"><span>YAPRAK SARMA SAVUNMASI</span><small>eenderun.ogrencitasarim.online</small></span></a>
  <nav class="site-nav" aria-label="Ana menü"><a href="#nasil-oynanir">Nasıl oynanır?</a><a href="#gorev">Görev</a><a class="nav-cta" href="#oyun">Oyuna katıl <span aria-hidden="true">↗</span></a></nav>
 </header>
-<main>
+<main inert>
  <section class="hero" aria-labelledby="hero-title">
   <div><div class="eyebrow">Dünya'nın en lezzetli savunması</div><h1 id="hero-title">Galaktik lezzet.<br><em>Dünya'ya emanet.</em></h1><p class="hero-copy">UFO istilasına karşı son savunma hattı sensin. Uçağını kaldır, yaprak sarmalarını hazırla ve gökyüzünü uzaylılardan temizle.</p><div class="hero-actions"><a class="hero-cta" href="#oyun">Göreve başla <span aria-hidden="true">→</span></a><a class="hero-download" href="https://github.com/fehmicecen40-bit/enderun-studentgame-online/archive/refs/heads/main.zip" title="Oyun dosyalarını ZIP olarak indir">Oyunu indir <span aria-hidden="true">↓</span></a><span class="hero-note">Ücretsiz oyna<br>ZIP paketi · İnternet gerekir</span></div></div>
   <div class="hero-art" role="img" aria-label="Uzayda Dünya'yı korumaya hazırlanan savaş uçağı"><div class="orbit"></div><div class="planet"></div><div class="ship" aria-hidden="true">✈</div><span class="art-caption">DÜNYA SAVUNMA HATTI · 01</span></div>
@@ -123,9 +150,34 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
  </section>
  <section class="mission" id="gorev"><div><strong>Bu görevde Dünya sana güveniyor.</strong><span>Hazır mısın? En iyi sarma pilotu olduğunu göster.</span></div><div class="score"><div class="score-item"><b>20</b><small>UFO HEDEFİ</small></div><div class="score-item"><b>3</b><small>CAN HAKKI</small></div><div class="score-item"><b>∞</b><small>SARMA CESARETİ</small></div></div></section>
 </main>
-<footer class="site-footer"><span>🥬 YAPRAK SARMA SAVUNMASI</span><span>İyi eğlenceler, Dünya sana emanet.</span></footer>
+<footer class="site-footer" inert><span>🥬 YAPRAK SARMA SAVUNMASI</span><span>İyi eğlenceler, Dünya sana emanet.</span></footer>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const accessGate=document.querySelector('#access-gate');
+const accessForm=document.querySelector('#access-form');
+const accessInput=document.querySelector('#access-password');
+const accessError=document.querySelector('#access-error');
+const passwordDigest='420e2e11acf49eaa7fe12755ab18657511c183587e78ddfbd0490e0ed6a69969';
+accessForm.addEventListener('submit',async event=>{
+ event.preventDefault();
+ accessError.textContent='';
+ try{
+  const bytes=new TextEncoder().encode(accessInput.value);
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  const enteredDigest=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+  if(enteredDigest!==passwordDigest){
+   accessError.textContent='Şifre yanlış. Tekrar dene.';
+   accessInput.value='';
+   accessInput.focus();
+   return;
+  }
+  accessGate.hidden=true;
+  accessGate.setAttribute('aria-hidden','true');
+  document.querySelectorAll('body > header, body > main, body > footer').forEach(element=>{element.inert=false});
+ }catch(error){
+  accessError.textContent='Şifre doğrulanamadı. HTTPS veya localhost üzerinden tekrar aç.';
+ }
+});
 const mount=document.querySelector('#game');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x07182b);scene.fog=new THREE.Fog(0x07182b,35,115);
 const camera=new THREE.PerspectiveCamera(58,mount.clientWidth/mount.clientHeight,.1,180);camera.position.set(0,8,17);camera.lookAt(0,0,-12);
