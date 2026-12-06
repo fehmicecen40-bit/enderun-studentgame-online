@@ -20,7 +20,9 @@ Ardından `http://localhost:8000` adresini aç. Oyun Three.js'i jsDelivr üzerin
 
 ## Canlı sürüm
 
-https://fehmicecen40-bit.github.io/enderun-studentgame-online/
+Özel alan adı (DNS ayarı tamamlandıktan sonra): https://enderun-studentgame-online.com/
+
+GitHub Pages yedek adresi: https://fehmicecen40-bit.github.io/enderun-studentgame-online/
 
 ## Şifre ekranı hakkında
 
