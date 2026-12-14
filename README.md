@@ -8,21 +8,23 @@ UFO istilasına karşı yaprak sarma fırlattığın, tarayıcıda çalışan bi
 - `Space` tuşuna basılı tut veya fareye tıkla; mobilde ekrandaki tuşları kullan.
 - Lazerlerden kaç ve 20 UFO'yu imha et.
 
-## İndirilen kopyayı çalıştırma
+## Windows uygulaması
 
-ZIP paketini çıkarıp klasörde bir yerel web sunucusu başlat. Örneğin Python kuruluysa klasörde şu komutu çalıştır:
+Windows 10/11 için kurulum dosyasını [GitHub Releases sayfasından indir](https://github.com/fehmicecen40-bit/enderun-studentgame-online/releases/latest). Kurulum kullanıcı hesabına yapılır; yönetici izni gerekmez. Microsoft Edge WebView2 Runtime yoksa kurulum programı Microsoft'un resmi yükleyicisini başlatır.
 
-```sh
-python -m http.server 8000
-```
+Oyun motoru uygulamaya dahil olduğundan oyun için ayrıca internet bağlantısı gerekmez. Oyunun şifre ekranı herkese açık sürümde basit istemci tarafı kontroldür; güvenli erişim kontrolü değildir.
 
-Ardından `http://localhost:8000` adresini aç. Oyun Three.js'i jsDelivr üzerinden yüklediğinden internet bağlantısı gerekir.
+Kurulum sonrasında uygulama, Başlat menüsündeki kısayoldan açılabilir. Kaldırmak için aynı menüdeki "Oyunu Kaldır" kısayolunu kullan.
 
 ## Canlı sürüm
 
+GitHub Pages: https://fehmicecen40-bit.github.io/enderun-studentgame-online/
+
 Özel alan adı (DNS ayarı tamamlandıktan sonra): https://enderun-studentgame-online.com/
 
-GitHub Pages yedek adresi: https://fehmicecen40-bit.github.io/enderun-studentgame-online/
+## Windows uygulamasını derleme
+
+Windows ve .NET Framework 4.x C# derleyicisi olan bir makinede `windows\build.ps1` çalıştır. Script, oyun motorunu ve WebView2 paketini indirip tek dosyalı `windows\dist\YaprakSarmaKur.exe` kurulum programını üretir. Bu üçüncü taraf indirmeler lisanslarıyla birlikte kurulum paketine eklenir.
 
 ## Şifre ekranı hakkında
 
