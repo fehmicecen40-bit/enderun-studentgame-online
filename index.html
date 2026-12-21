@@ -175,7 +175,8 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const defaultSiteName='Yaprak Sarma Defender';
-const siteNameStorageKey='yaprak-sarma-site-name';
+const siteNameStorageKey='yaprak-sarma-site-name-v2';
+const legacySiteNameStorageKey='yaprak-sarma-site-name';
 const siteNameInput=document.querySelector('#site-name-input');
 const siteNameDisplay=document.querySelector('#site-name');
 const siteNamePreview=document.querySelector('#site-name-preview');
@@ -190,6 +191,10 @@ function applySiteName(value){
  document.querySelector('.site-brand').setAttribute('aria-label',name+' — ana sayfa');
 }
 try{
+ if(localStorage.getItem(legacySiteNameStorageKey)!==null){
+  localStorage.removeItem(legacySiteNameStorageKey);
+  siteNameStatus.textContent='Önceki site adı kaldırıldı; varsayılan ad yüklendi.';
+ }
  const savedSiteName=localStorage.getItem(siteNameStorageKey);
  if(savedSiteName&&savedSiteName.trim()){
   if(savedSiteName.includes('@')){
