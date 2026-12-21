@@ -208,6 +208,8 @@
     .conversation-header .avatar { width: 44px; height: 44px; font-size: 14px; }
     .conversation-title { min-width: 0; }
     .conversation-title strong { display: block; margin-bottom: 3px; font-size: 15px; }
+    #conversation-name { color: inherit; text-decoration: none; }
+    #conversation-name[href]:hover { text-decoration: underline; }
     .conversation-title span { color: var(--green); font-size: 12px; }
     .conversation-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
     .messages {
@@ -432,7 +434,7 @@
           <svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <span class="avatar" id="conversation-avatar" style="--avatar:#a4afa8">?</span>
-        <div class="conversation-title"><strong id="conversation-name">Yerel sohbet seç</strong><span id="conversation-status">Bu cihazda kalır · gönderilmez</span></div>
+        <div class="conversation-title"><a id="conversation-name" target="_blank" rel="noopener noreferrer" aria-disabled="true">Yerel sohbet seç</a><span id="conversation-status">Bu cihazda kalır · gönderilmez</span></div>
       </header>
       <section class="messages" id="messages" aria-live="polite">
       </section>
@@ -560,6 +562,9 @@
       if (!thread) return;
       activeThreadId = thread.id;
       conversationName.textContent = thread.name;
+      conversationName.href = 'https://yandex.com.tr/search/?text=' + encodeURIComponent(thread.name);
+      conversationName.title = 'Yandex’te ara: ' + thread.name;
+      conversationName.removeAttribute('aria-disabled');
       conversationAvatar.textContent = initials(thread.name);
       messages.replaceChildren();
       if (!thread.messages.length) {
