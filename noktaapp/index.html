@@ -327,6 +327,23 @@
       color: var(--muted);
       font-size: 22px;
     }
+    .video-dialog video {
+      display: block;
+      width: 100%;
+      max-height: 48vh;
+      margin: 14px 0;
+      border-radius: 12px;
+      background: #101510;
+    }
+    .end-call-button {
+      width: 100%;
+      height: 42px;
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      background: #b83a3a;
+      font-weight: 800;
+    }
     .profile-dialog h2 { margin: 0 0 5px; font-size: 20px; }
     .profile-dialog p { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
     .new-chat-form { display: grid; gap: 10px; text-align: left; }
@@ -399,11 +416,14 @@
               <circle cx="15.3" cy="10.3" r=".35" fill="#c8ff67"/>
             </svg>
           </span>
-          <span class="brand-copy"><span>Nokta</span><span class="local-only">Yalnızca bu cihazda</span></span>
+          <span class="brand-copy"><span>Nokta</span><span class="local-only" id="brand-address">noktaapp · yalnızca bu cihazda</span></span>
         </div>
         <div class="header-actions">
           <button class="icon-btn" id="new-chat-button" type="button" aria-label="Yeni yerel sohbet" title="Yeni yerel sohbet">
             <svg viewBox="0 0 24 24" fill="none"><path d="M20 11.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7.6M16.5 3.5l4 4M18.5 5.5l-7.2 7.2-3.1.8.8-3.1 7.2-7.2a1.4 1.4 0 0 1 2 0l.3.3a1.4 1.4 0 0 1 0 2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="icon-btn" id="new-group-button" type="button" aria-label="Grup kur" title="Grup kur">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h1.4a4.8 4.8 0 0 1 4.8 4.8V19M17 8v6M14 11h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           </button>
           <button class="icon-btn" type="button" aria-label="Menü" title="Menü">
             <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
@@ -422,7 +442,7 @@
       <footer class="profile-bar">
         <span class="avatar" style="--avatar:#0b8f68">N</span>
         <span class="profile-copy"><strong>Yerel mod</strong><span>Veriler bu cihazda</span></span>
-        <button class="icon-btn" type="button" aria-label="Ayarlar" title="Ayarlar">
+        <button class="icon-btn" id="settings-button" type="button" aria-label="Ayarlar" title="Ayarlar">
           <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V20h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.5-1H6v-2.6h.5A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V5h2.6v.5a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1V14h-.1A1.7 1.7 0 0 0 19.4 15Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
         </button>
       </footer>
@@ -435,6 +455,9 @@
         </button>
         <span class="avatar" id="conversation-avatar" style="--avatar:#a4afa8">?</span>
         <div class="conversation-title"><a id="conversation-name" target="_blank" rel="noopener noreferrer" aria-disabled="true">Yerel sohbet seç</a><span id="conversation-status">Bu cihazda kalır · gönderilmez</span></div>
+        <button class="icon-btn" id="video-call-button" type="button" aria-label="Görüntülü arama" title="Görüntülü arama">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m15 10 6-3v10l-6-3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
       </header>
       <section class="messages" id="messages" aria-live="polite">
       </section>
@@ -450,6 +473,35 @@
       </form>
     </main>
   </div>
+  <dialog class="profile-dialog" id="new-group-dialog" aria-labelledby="new-group-title">
+    <button class="profile-close" id="new-group-close" type="button" aria-label="Kapat">×</button>
+    <h2 id="new-group-title">Yeni yerel grup</h2>
+    <p>Bu grup ve mesajları yalnızca bu cihazda saklanır.</p>
+    <form class="new-chat-form" id="new-group-form">
+      <label for="new-group-name">Grup adı</label>
+      <input id="new-group-name" maxlength="60" required autocomplete="off" placeholder="Örn. Aile">
+      <label for="new-group-members">Üye adları (virgülle ayır)</label>
+      <input id="new-group-members" maxlength="300" autocomplete="off" placeholder="Örn. Ayşe, Can">
+      <button type="submit">Grup oluştur</button>
+    </form>
+  </dialog>
+  <dialog class="profile-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <button class="profile-close" id="settings-close" type="button" aria-label="Kapat">×</button>
+    <h2 id="settings-title">Ayarlar</h2>
+    <p>Adres etiketi bu cihazda saklanır. Gerçek cihazlar arası sohbet ve arama için senin yönettiğin sunucu gerekir.</p>
+    <form class="new-chat-form" id="settings-form">
+      <label for="address-name-input">Adres adı</label>
+      <input id="address-name-input" maxlength="32" required autocomplete="off">
+      <button type="submit">Kaydet</button>
+    </form>
+  </dialog>
+  <dialog class="profile-dialog video-dialog" id="video-call-dialog" aria-labelledby="video-call-title">
+    <button class="profile-close" id="video-call-close" type="button" aria-label="Kapat">×</button>
+    <h2 id="video-call-title">Görüntülü arama</h2>
+    <p id="video-call-status">Kamera önizlemesi. Karşı tarafa bağlanmak için sunucu kurulumu gerekir.</p>
+    <video id="local-video" autoplay playsinline muted></video>
+    <button class="end-call-button" id="end-call-button" type="button">Kamerayı kapat</button>
+  </dialog>
   <script>
     const appShell = document.querySelector('#app-shell');
     const chatList = document.querySelector('#chat-list');
@@ -464,6 +516,17 @@
     const newChatDialog = document.querySelector('#new-chat-dialog');
     const newChatForm = document.querySelector('#new-chat-form');
     const newChatName = document.querySelector('#new-chat-name');
+    const newGroupDialog = document.querySelector('#new-group-dialog');
+    const newGroupForm = document.querySelector('#new-group-form');
+    const newGroupName = document.querySelector('#new-group-name');
+    const newGroupMembers = document.querySelector('#new-group-members');
+    const settingsDialog = document.querySelector('#settings-dialog');
+    const settingsForm = document.querySelector('#settings-form');
+    const addressNameInput = document.querySelector('#address-name-input');
+    const videoCallDialog = document.querySelector('#video-call-dialog');
+    const localVideo = document.querySelector('#local-video');
+    const videoCallStatus = document.querySelector('#video-call-status');
+    let localVideoStream = null;
     const storageKey = 'nokta-local-threads-v2';
     let activeThreadId = null;
     let threads = [];
@@ -488,6 +551,23 @@
 
     function saveThreads() {
       localStorage.setItem(storageKey, JSON.stringify(threads));
+    }
+
+    function createThread(name, kind = 'direct', members = []) {
+      const now = new Date().toISOString();
+      const thread = {
+        id: crypto.randomUUID(),
+        name,
+        kind,
+        members,
+        messages: [],
+        createdAt: now,
+        updatedAt: now
+      };
+      threads.push(thread);
+      saveThreads();
+      renderThreadList();
+      openThread(thread.id);
     }
 
     function initials(name) {
@@ -528,7 +608,9 @@
           preview.className = 'chat-preview';
           preview.textContent = thread.messages.length
             ? thread.messages[thread.messages.length - 1].text
-            : 'Yalnızca bu cihazda · gönderilmez';
+            : thread.kind === 'group'
+              ? thread.members.length ? 'Üyeler: ' + thread.members.join(', ') : 'Yerel grup · yalnızca bu cihazda'
+              : 'Yalnızca bu cihazda · gönderilmez';
           const meta = document.createElement('span');
           meta.className = 'chat-meta';
           const time = document.createElement('span');
@@ -566,6 +648,8 @@
       conversationName.title = 'Yandex’te ara: ' + thread.name;
       conversationName.removeAttribute('aria-disabled');
       conversationAvatar.textContent = initials(thread.name);
+      document.querySelector('#conversation-status').textContent =
+        thread.kind === 'group' ? 'Yerel grup · yalnızca bu cihazda' : 'Bu cihazda kalır · gönderilmez';
       messages.replaceChildren();
       if (!thread.messages.length) {
         showEmpty('Bu yerel sohbet boş. Yazacağın notlar yalnızca bu cihazda kalır; karşı tarafa gönderilmez.');
@@ -593,18 +677,73 @@
       event.preventDefault();
       const name = newChatName.value.trim();
       if (!name) return;
-      const thread = {
-        id: crypto.randomUUID(),
-        name,
-        messages: [],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      };
-      threads.push(thread);
-      saveThreads();
+      createThread(name);
       newChatDialog.close();
-      renderThreadList();
-      openThread(thread.id);
+    });
+
+    document.querySelector('#new-group-button').addEventListener('click', () => {
+      newGroupForm.reset();
+      newGroupDialog.showModal();
+      newGroupName.focus();
+    });
+    document.querySelector('#new-group-close').addEventListener('click', () => newGroupDialog.close());
+    newGroupDialog.addEventListener('click', event => {
+      if (event.target === newGroupDialog) newGroupDialog.close();
+    });
+    newGroupForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = newGroupName.value.trim();
+      if (!name) return;
+      const members = newGroupMembers.value.split(',').map(member => member.trim()).filter(Boolean);
+      createThread(name, 'group', members);
+      newGroupDialog.close();
+    });
+
+    const addressNameKey = 'nokta-address-name-v1';
+    const addressName = localStorage.getItem(addressNameKey) || 'noktaapp';
+    document.querySelector('#brand-address').textContent = addressName + ' · yalnızca bu cihazda';
+    addressNameInput.value = addressName;
+    document.querySelector('#settings-button').addEventListener('click', () => settingsDialog.showModal());
+    document.querySelector('#settings-close').addEventListener('click', () => settingsDialog.close());
+    settingsDialog.addEventListener('click', event => {
+      if (event.target === settingsDialog) settingsDialog.close();
+    });
+    settingsForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = addressNameInput.value.trim();
+      if (!name) return;
+      localStorage.setItem(addressNameKey, name);
+      document.querySelector('#brand-address').textContent = name + ' · yalnızca bu cihazda';
+      settingsDialog.close();
+    });
+
+    async function endLocalVideo() {
+      if (localVideoStream) {
+        localVideoStream.getTracks().forEach(track => track.stop());
+        localVideoStream = null;
+      }
+      localVideo.srcObject = null;
+    }
+    document.querySelector('#video-call-button').addEventListener('click', async () => {
+      videoCallDialog.showModal();
+      videoCallStatus.textContent = 'Kamera önizlemesi. Karşı tarafa bağlanmak için sunucu kurulumu gerekir.';
+      try {
+        localVideoStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        localVideo.srcObject = localVideoStream;
+      } catch (error) {
+        videoCallStatus.textContent = 'Kamera/mikrofon açılamadı: ' + error.message;
+      }
+    });
+    document.querySelector('#end-call-button').addEventListener('click', endLocalVideo);
+    document.querySelector('#video-call-close').addEventListener('click', async () => {
+      await endLocalVideo();
+      videoCallDialog.close();
+    });
+    videoCallDialog.addEventListener('click', async event => {
+      if (event.target === videoCallDialog) {
+        await endLocalVideo();
+        videoCallDialog.close();
+      }
     });
 
     document.querySelector('#back-btn').addEventListener('click', () => {
