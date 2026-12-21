@@ -31,3 +31,18 @@ Windows ve .NET Framework 4.x C# derleyicisi olan bir makinede `windows\build.ps
 ## Şifre ekranı hakkında
 
 GitHub Pages statik barındırma sunar. Bu nedenle oyun şifresi ekranı yalnızca basit bir istemci tarafı engelidir; gerçek erişim kontrolü veya gizli içerik koruması sağlamaz. Hassas ya da başka yerlerde kullanılan bir şifreyi bu sitede kullanma.
+
+## Nokta
+
+Nokta, mevcut ana sayfaya dokunmadan `/noktaapp/` altında yayımlanacak yerel sohbet uygulamasıdır. Uygulama herkese açık web adresinden açılabilir; sohbet adları ve mesajlar yalnızca onları yazan cihazın tarayıcısında kalır. Başka kişilere iletilmez ve cihazlar arasında eşitlenmez.
+
+Node.js 18 veya üzeri kurulu olmalıdır. Bağımlılıkları yükleyip yerel statik siteyi başlat:
+
+```sh
+npm install
+npm start
+```
+
+Ardından `http://127.0.0.1:3000/noktaapp/` adresini aç. Yerel sunucu yalnızca statik dosyaları sunar; mesaj API'si yoktur. GitHub Pages dağıtımında ana sayfa korunur ve Nokta `https://fehmicecen40-bit.github.io/enderun-studentgame-online/noktaapp/` adresinde yayımlanır. Depodaki özel alan adı `enderun-studentgame-online.com` DNS'i şu anda çözümlenemediği için doğrulanmış paylaşım adresi GitHub Pages adresidir.
+
+Emoji arayüzü [emoji-picker-element](https://github.com/nolanlawson/emoji-picker-element) ve [emoji-picker-element-data](https://github.com/nolanlawson/emoji-picker-element-data) kullanır. İlgili Apache-2.0 lisansları `noktaapp/vendor/` içinde tutulur.
