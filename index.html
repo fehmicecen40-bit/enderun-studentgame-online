@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#101812">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="enderun-studentgame-online.com — Yaprak Sarma Savunması">
+<meta property="og:title" content="Yaprak Sarma Defender — Yaprak Sarma Savunması">
 <meta property="og:description" content="UFO istilasına karşı son savunma hattı sensin. Yaprak sarmalarını fırlat ve Dünya'yı kurtar!">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<title>enderun-studentgame-online.com — Yaprak Sarma Savunması</title>
+<title>Yaprak Sarma Defender — Yaprak Sarma Savunması</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#06111d;font-family:system-ui,Segoe UI,Arial;color:#fff}
 #game{position:fixed;inset:0}canvas{display:block}
@@ -33,7 +33,7 @@ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;backgrou
 body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),radial-gradient(ellipse at 12% 54%,#b4743b14,transparent 35%),var(--page)}
 .site-header{height:78px;max-width:1180px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}
 .site-brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:850;letter-spacing:.02em;text-decoration:none}
-.brand-name{display:flex;flex-direction:column;gap:3px}.brand-name small{color:#a7b49f;font-size:10px;font-weight:500;letter-spacing:.08em}
+.brand-name{display:flex;flex-direction:column;gap:3px}.brand-name strong{max-width:45vw;overflow-wrap:anywhere;font-size:14px}.brand-name small{color:#a7b49f;font-size:10px;font-weight:500;letter-spacing:.08em}
 .brand-mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid #b2d87855;border-radius:13px;background:#b2d87812;font-size:21px}
 .site-nav{display:flex;align-items:center;gap:30px}.site-nav a{color:var(--muted);font-size:13px;text-decoration:none}.site-nav a:hover{color:var(--leaf)}
 .nav-cta,.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;background:var(--leaf);color:#182015!important;font-weight:850;text-decoration:none;transition:transform .2s,background .2s}.nav-cta{padding:11px 18px;font-size:13px}.nav-cta:hover,.hero-cta:hover{transform:translateY(-2px);background:#c9eb94}
@@ -42,6 +42,18 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
 .hero h1{max-width:620px;margin:19px 0 17px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(50px,7vw,86px);font-weight:500;line-height:.96;letter-spacing:-.055em;color:var(--ink)}
 .hero h1 em{color:var(--leaf);font-weight:500}.hero-copy{max-width:460px;margin:0;color:var(--muted);font-size:16px;line-height:1.75}
 .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:29px}.hero-cta,.hero-download{padding:15px 21px;font-size:14px}.hero-download{display:inline-flex;align-items:center;gap:9px;border:1px solid #b2d87855;border-radius:999px;background:#ffffff08;color:var(--ink);font-weight:800;text-decoration:none;transition:transform .2s,background .2s}.hero-download:hover{transform:translateY(-2px);background:#ffffff14}.hero-note{color:#879187;font-size:11px;line-height:1.5}
+.site-name-card{max-width:530px;margin-top:25px;padding:20px;border:1px solid #b2d87830;border-radius:17px;background:linear-gradient(145deg,#1d2b20d9,#17211bcc);box-shadow:0 12px 35px #0002}
+.site-name-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}.site-name-icon{width:37px;height:37px;display:grid;place-items:center;border:1px solid #b2d87838;border-radius:12px;background:#b2d87812;color:var(--leaf);font-size:18px}
+.site-name-heading h2{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:500;letter-spacing:-.02em}.site-name-heading p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.site-name-label{display:block;margin-bottom:7px;color:#cad3c4;font-size:11px;font-weight:700}
+.site-name-input{width:100%;height:44px;padding:0 13px;border:1px solid #d6e8c033;border-radius:10px;background:#0d1712;color:var(--ink);font:inherit;font-size:14px}
+.site-name-input:focus{outline:2px solid var(--leaf);outline-offset:2px}
+.site-name-preview{display:flex;align-items:center;gap:8px;margin-top:10px;color:#9eaa98;font-size:10px}
+.site-name-preview strong{overflow:hidden;color:var(--leaf);font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.site-name-actions{display:flex;align-items:center;gap:9px;margin-top:14px}
+.site-name-save,.site-name-reset{min-height:38px;padding:9px 14px;border-radius:9px;font-size:11px;font-weight:800}
+.site-name-save{background:var(--leaf);box-shadow:none}.site-name-reset{border:1px solid #d6e8c033;background:#ffffff08;color:var(--ink);box-shadow:none}
+.site-name-status{min-height:17px;margin:9px 0 0;color:#aab5a5;font-size:10px;line-height:1.5}
 .hero-art{position:relative;min-height:390px;display:grid;place-items:center;overflow:hidden;border:1px solid #aeb99524;border-radius:25px;background:radial-gradient(ellipse at 50% 70%,#324b35 0%,#1d3024 37%,#17241d 72%);box-shadow:0 24px 80px #0003}
 .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #c2d89d1a;border-radius:50%;width:310px;height:310px}.hero-art:after{width:420px;height:420px}
 .orbit{position:absolute;width:480px;height:140px;border:1px solid #d5e0bb32;border-radius:50%;transform:rotate(-25deg)}
@@ -113,12 +125,21 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
  </div>
 </section>
 <header class="site-header" inert>
- <a class="site-brand" href="#" aria-label="enderun-studentgame-online.com — Yaprak Sarma Savunması ana sayfa"><span class="brand-mark">🥬</span><span class="brand-name"><span>YAPRAK SARMA SAVUNMASI</span><small>enderun-studentgame-online.com</small></span></a>
+ <a class="site-brand" href="#" aria-label="Yaprak Sarma Defender — ana sayfa"><span class="brand-mark">🥬</span><span class="brand-name"><strong id="site-name">Yaprak Sarma Defender</strong><small>YAPRAK SARMA SAVUNMASI</small></span></a>
  <nav class="site-nav" aria-label="Ana menü"><a href="#nasil-oynanir">Nasıl oynanır?</a><a href="#gorev">Görev</a><a class="nav-cta" href="#oyun">Oyuna katıl <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main inert>
  <section class="hero" aria-labelledby="hero-title">
-  <div><div class="eyebrow">Dünya'nın en lezzetli savunması</div><h1 id="hero-title">Galaktik lezzet.<br><em>Dünya'ya emanet.</em></h1><p class="hero-copy">UFO istilasına karşı son savunma hattı sensin. Uçağını kaldır, yaprak sarmalarını hazırla ve gökyüzünü uzaylılardan temizle.</p><div class="hero-actions"><a class="hero-cta" href="#oyun">Göreve başla <span aria-hidden="true">→</span></a><a class="hero-download" href="https://github.com/fehmicecen40-bit/enderun-studentgame-online/releases/latest/download/YaprakSarmaKur.exe" title="Windows için oyunu indir">Windows için indir <span aria-hidden="true">↓</span></a><span class="hero-note">Ücretsiz kurulum<br>Windows 10/11 · EXE</span></div></div>
+  <div><div class="eyebrow">Dünya'nın en lezzetli savunması</div><h1 id="hero-title">Galaktik lezzet.<br><em>Dünya'ya emanet.</em></h1><p class="hero-copy">UFO istilasına karşı son savunma hattı sensin. Uçağını kaldır, yaprak sarmalarını hazırla ve gökyüzünü uzaylılardan temizle.</p><div class="hero-actions"><a class="hero-cta" href="#oyun">Göreve başla <span aria-hidden="true">→</span></a><a class="hero-download" href="https://github.com/fehmicecen40-bit/enderun-studentgame-online/releases/latest/download/YaprakSarmaKur.exe" title="Windows için oyunu indir">Windows için indir <span aria-hidden="true">↓</span></a><span class="hero-note">Ücretsiz kurulum<br>Windows 10/11 · EXE</span></div>
+   <form class="site-name-card" id="site-name-form">
+    <div class="site-name-heading"><span class="site-name-icon" aria-hidden="true">✎</span><div><h2>Site adını kendin belirle</h2><p>Bir ad yaz, önizle ve bu tarayıcıya kaydet.</p></div></div>
+    <label class="site-name-label" for="site-name-input">Site adı</label>
+    <input class="site-name-input" id="site-name-input" name="siteName" type="text" value="Yaprak Sarma Defender" maxlength="40" autocomplete="off" required>
+    <div class="site-name-preview"><span>Önizleme</span><strong id="site-name-preview">Yaprak Sarma Defender</strong></div>
+    <div class="site-name-actions"><button class="site-name-save" type="submit">Kaydet</button><button class="site-name-reset" id="site-name-reset" type="button">Önerilene dön</button></div>
+    <p class="site-name-status" id="site-name-status" aria-live="polite"></p>
+   </form>
+  </div>
   <div class="hero-art" role="img" aria-label="Uzayda Dünya'yı korumaya hazırlanan savaş uçağı"><div class="orbit"></div><div class="planet"></div><div class="ship" aria-hidden="true">✈</div><span class="art-caption">DÜNYA SAVUNMA HATTI · 01</span></div>
  </section>
  <section class="section" id="oyun" aria-labelledby="game-title">
@@ -153,6 +174,60 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
 <footer class="site-footer" inert><span>🥬 YAPRAK SARMA SAVUNMASI</span><span>İyi eğlenceler, Dünya sana emanet.</span></footer>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const defaultSiteName='Yaprak Sarma Defender';
+const siteNameStorageKey='yaprak-sarma-site-name';
+const siteNameInput=document.querySelector('#site-name-input');
+const siteNameDisplay=document.querySelector('#site-name');
+const siteNamePreview=document.querySelector('#site-name-preview');
+const siteNameForm=document.querySelector('#site-name-form');
+const siteNameStatus=document.querySelector('#site-name-status');
+function applySiteName(value){
+ const name=value.trim()||defaultSiteName;
+ siteNameDisplay.textContent=name;
+ siteNamePreview.textContent=name;
+ document.title=name+' — Yaprak Sarma Savunması';
+ document.querySelector('.site-brand').setAttribute('aria-label',name+' — ana sayfa');
+}
+try{
+ const savedSiteName=localStorage.getItem(siteNameStorageKey);
+ if(savedSiteName&&savedSiteName.trim()){
+  siteNameInput.value=savedSiteName;
+ }
+}catch(error){
+ siteNameStatus.textContent='Tarayıcı kaydı kullanılamıyor; bu değişiklikler kaydedilemeyebilir.';
+}
+applySiteName(siteNameInput.value);
+siteNameInput.addEventListener('input',()=>{
+ applySiteName(siteNameInput.value);
+ siteNameStatus.textContent='Önizleme güncellendi. Kalıcı olması için Kaydet’e bas.';
+});
+siteNameForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ const name=siteNameInput.value.trim();
+ if(!name){
+  siteNameStatus.textContent='Site adı boş olamaz.';
+  siteNameInput.focus();
+  return;
+ }
+ siteNameInput.value=name;
+ applySiteName(name);
+ try{
+  localStorage.setItem(siteNameStorageKey,name);
+  siteNameStatus.textContent='Site adı bu tarayıcıya kaydedildi.';
+ }catch(error){
+  siteNameStatus.textContent='Önizleme uygulandı ancak tarayıcıya kaydedilemedi.';
+ }
+});
+document.querySelector('#site-name-reset').addEventListener('click',()=>{
+ siteNameInput.value=defaultSiteName;
+ applySiteName(defaultSiteName);
+ try{
+  localStorage.setItem(siteNameStorageKey,defaultSiteName);
+  siteNameStatus.textContent='Önerilen ad geri yüklendi ve kaydedildi.';
+ }catch(error){
+  siteNameStatus.textContent='Önerilen ad geri yüklendi ancak tarayıcıya kaydedilemedi.';
+ }
+});
 const accessGate=document.querySelector('#access-gate');
 const accessForm=document.querySelector('#access-form');
 const accessInput=document.querySelector('#access-password');

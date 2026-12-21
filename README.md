@@ -8,6 +8,10 @@ UFO istilasına karşı yaprak sarma fırlattığın, tarayıcıda çalışan bi
 - `Space` tuşuna basılı tut veya fareye tıkla; mobilde ekrandaki tuşları kullan.
 - Lazerlerden kaç ve 20 UFO'yu imha et.
 
+## Site adını özelleştir
+
+Ana sayfadaki "Site adını kendin belirle" alanına istediğin adı yaz. Önizleme ve üst başlık anında güncellenir; **Kaydet** seçimi bu tarayıcıya saklar, **Önerilene dön** ise "Yaprak Sarma Defender" adını geri yükler.
+
 ## Windows uygulaması
 
 Windows 10/11 için kurulum dosyasını [GitHub Releases sayfasından indir](https://github.com/fehmicecen40-bit/enderun-studentgame-online/releases/latest). Kurulum kullanıcı hesabına yapılır; yönetici izni gerekmez. Microsoft Edge WebView2 Runtime yoksa kurulum programı Microsoft'un resmi yükleyicisini başlatır.
@@ -19,8 +23,6 @@ Kurulum sonrasında uygulama, Başlat menüsündeki kısayoldan açılabilir. Ka
 ## Canlı sürüm
 
 GitHub Pages: https://fehmicecen40-bit.github.io/enderun-studentgame-online/
-
-Özel alan adı (DNS ayarı tamamlandıktan sonra): https://enderun-studentgame-online.com/
 
 ## Windows uygulamasını derleme
 
