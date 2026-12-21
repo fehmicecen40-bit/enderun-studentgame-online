@@ -182,7 +182,8 @@ const siteNamePreview=document.querySelector('#site-name-preview');
 const siteNameForm=document.querySelector('#site-name-form');
 const siteNameStatus=document.querySelector('#site-name-status');
 function applySiteName(value){
- const name=value.trim()||defaultSiteName;
+ const candidate=value.trim();
+ const name=candidate&&!candidate.includes('@')?candidate:defaultSiteName;
  siteNameDisplay.textContent=name;
  siteNamePreview.textContent=name;
  document.title=name+' — Yaprak Sarma Savunması';
@@ -191,21 +192,33 @@ function applySiteName(value){
 try{
  const savedSiteName=localStorage.getItem(siteNameStorageKey);
  if(savedSiteName&&savedSiteName.trim()){
-  siteNameInput.value=savedSiteName;
+  if(savedSiteName.includes('@')){
+   localStorage.removeItem(siteNameStorageKey);
+   siteNameStatus.textContent='Kaydedilmiş e-posta site adından kaldırıldı; varsayılan ad yüklendi.';
+  }else{
+   siteNameInput.value=savedSiteName;
+  }
  }
 }catch(error){
  siteNameStatus.textContent='Tarayıcı kaydı kullanılamıyor; bu değişiklikler kaydedilemeyebilir.';
 }
 applySiteName(siteNameInput.value);
 siteNameInput.addEventListener('input',()=>{
- applySiteName(siteNameInput.value);
- siteNameStatus.textContent='Önizleme güncellendi. Kalıcı olması için Kaydet’e bas.';
+ if(siteNameInput.value.includes('@')){
+  applySiteName(defaultSiteName);
+  siteNameStatus.textContent='E-posta adresi site adı olamaz; lütfen başka bir ad yaz.';
+ }else{
+  applySiteName(siteNameInput.value);
+  siteNameStatus.textContent='Önizleme güncellendi. Kalıcı olması için Kaydet’e bas.';
+ }
 });
 siteNameForm.addEventListener('submit',event=>{
  event.preventDefault();
  const name=siteNameInput.value.trim();
- if(!name){
-  siteNameStatus.textContent='Site adı boş olamaz.';
+ if(!name||name.includes('@')){
+  siteNameStatus.textContent=name.includes('@')?'E-posta adresi site adı olarak kaydedilemez.':'Site adı boş olamaz.';
+  applySiteName(defaultSiteName);
+  siteNameInput.value=defaultSiteName;
   siteNameInput.focus();
   return;
  }
