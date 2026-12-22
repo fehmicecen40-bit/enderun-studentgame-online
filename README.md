@@ -29,3 +29,19 @@ GitHub Pages: https://fehmicecen40-bit.github.io/enderun-studentgame-online/
 ## Windows uygulamasını derleme
 
 Windows ve .NET Framework 4.x C# derleyicisi olan bir makinede `windows\build.ps1` çalıştır. Script, oyun motorunu ve WebView2 paketini indirip tek dosyalı `windows\dist\YaprakSarmaKur.exe` kurulum programını üretir. Bu üçüncü taraf indirmeler lisanslarıyla birlikte kurulum paketine eklenir.
+## Nokta
+
+Nokta, mevcut ana sayfaya dokunmadan `/noktaapp/` altında yayımlanacak yerel sohbet uygulamasıdır. Uygulama herkese açık web adresinden açılabilir; sohbet adları ve mesajlar yalnızca onları yazan cihazın tarayıcısında kalır. Başka kişilere iletilmez ve cihazlar arasında eşitlenmez.
+
+Node.js 18 veya üzeri kurulu olmalıdır. Bağımlılıkları yükleyip yerel statik siteyi başlat:
+
+```sh
+npm install
+npm start
+```
+
+Ardından `http://127.0.0.1:3000/noktaapp/` adresini aç. Yerel sunucu yalnızca statik dosyaları sunar; mesaj API'si yoktur. GitHub Pages dağıtımında ana sayfa korunur ve Nokta `https://fehmicecen40-bit.github.io/enderun-studentgame-online/noktaapp/` adresinde yayımlanır. Depodaki özel alan adı `enderun-studentgame-online.com` DNS'i şu anda çözümlenemediği için doğrulanmış paylaşım adresi GitHub Pages adresidir.
+
+Uygulamadaki gruplar şu an yereldir; üye adları ve mesajlar başka cihazlara gönderilmez. Görüntülü arama düğmesi yalnızca bu cihazın kamera/mikrofon önizlemesini açar. Gerçek grup sohbeti ve cihazlar arası arama için kullanıcı tarafından işletilen, herkese açık HTTPS sunucusu gerekir; statik önizleme sunucusu bu özellikleri sağlamaz.
+
+Emoji arayüzü [emoji-picker-element](https://github.com/nolanlawson/emoji-picker-element) ve [emoji-picker-element-data](https://github.com/nolanlawson/emoji-picker-element-data) kullanır. İlgili Apache-2.0 lisansları `noktaapp/vendor/` içinde tutulur.
