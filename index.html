@@ -8,11 +8,11 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://fehmicecen40-bit.github.io/enderun-studentgame-online/">
-<meta property="og:title" content="Yaprak Sarma Defender — Yaprak Sarma Savunması">
+<meta property="og:title" content="Enderun Oyun — Yaprak Sarma Savunması">
 <meta property="og:description" content="UFO istilasına karşı son savunma hattı sensin. Yaprak sarmalarını fırlat ve Dünya'yı kurtar!">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<title>Yaprak Sarma Defender — Yaprak Sarma Savunması</title>
+<title>Enderun Oyun — Yaprak Sarma Savunması</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#06111d;font-family:system-ui,Segoe UI,Arial;color:#fff}
 #game{position:fixed;inset:0}canvas{display:block}
@@ -101,7 +101,7 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
 </head>
 <body>
 <header class="site-header">
- <a class="site-brand" href="#" aria-label="Yaprak Sarma Defender — ana sayfa"><span class="brand-mark">🥬</span><span class="brand-name"><strong id="site-name">Yaprak Sarma Defender</strong><small>ENDERUN OYUN · enderun-oyun</small></span></a>
+ <a class="site-brand" href="#" aria-label="Enderun Oyun — ana sayfa"><span class="brand-mark">🥬</span><span class="brand-name"><strong id="site-name">Enderun Oyun</strong><small>ENDERUN OYUN · enderun-oyun</small></span></a>
  <nav class="site-nav" aria-label="Ana menü"><a href="#nasil-oynanir">Nasıl oynanır?</a><a href="#gorev">Görev</a><a class="nav-cta" href="#oyun">Oyuna katıl <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main>
@@ -110,8 +110,8 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
    <form class="site-name-card" id="site-name-form">
     <div class="site-name-heading"><span class="site-name-icon" aria-hidden="true">✎</span><div><h2>Site adını kendin belirle</h2><p>Bir ad yaz, önizle ve bu tarayıcıya kaydet.</p></div></div>
     <label class="site-name-label" for="site-name-input">Site adı</label>
-    <input class="site-name-input" id="site-name-input" name="siteName" type="text" value="Yaprak Sarma Defender" maxlength="40" autocomplete="off" required>
-    <div class="site-name-preview"><span>Önizleme</span><strong id="site-name-preview">Yaprak Sarma Defender</strong></div>
+    <input class="site-name-input" id="site-name-input" name="siteName" type="text" value="Enderun Oyun" maxlength="40" autocomplete="off" required>
+    <div class="site-name-preview"><span>Önizleme</span><strong id="site-name-preview">Enderun Oyun</strong></div>
     <div class="site-name-actions"><button class="site-name-save" type="submit">Kaydet</button><button class="site-name-reset" id="site-name-reset" type="button">Önerilene dön</button></div>
     <p class="site-name-status" id="site-name-status" aria-live="polite"></p>
    </form>
@@ -150,7 +150,7 @@ body{background:radial-gradient(ellipse at 82% 13%,#344b3038,transparent 36%),ra
 <footer class="site-footer"><span>🥬 YAPRAK SARMA SAVUNMASI</span><span>İyi eğlenceler, Dünya sana emanet.</span></footer>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const defaultSiteName='Yaprak Sarma Defender';
+const defaultSiteName='Enderun Oyun';
 const siteNameStorageKey='yaprak-sarma-site-name-v2';
 const legacySiteNameStorageKey='yaprak-sarma-site-name';
 const siteNameInput=document.querySelector('#site-name-input');
@@ -176,6 +176,8 @@ try{
   if(savedSiteName.includes('@')){
    localStorage.removeItem(siteNameStorageKey);
    siteNameStatus.textContent='Kaydedilmiş e-posta site adından kaldırıldı; varsayılan ad yüklendi.';
+  }else if(savedSiteName==='Yaprak Sarma Defender'){
+   siteNameInput.value=defaultSiteName;
   }else{
    siteNameInput.value=savedSiteName;
   }

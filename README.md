@@ -1,4 +1,4 @@
-# Yaprak Sarma Savunması
+# Enderun Oyun — Yaprak Sarma Savunması
 
 UFO istilasına karşı yaprak sarma fırlattığın, tarayıcıda çalışan bir uzay oyunu. 20 UFO'yu imha et ve üç canını koru.
 
@@ -12,7 +12,7 @@ Kısa görünür site etiketi: `enderun-oyun`. Bu bir domain veya yayına alınm
 
 ## Site adını özelleştir
 
-Ana sayfadaki "Site adını kendin belirle" alanına istediğin adı yaz. Önizleme ve üst başlık anında güncellenir; **Kaydet** seçimi bu tarayıcıya saklar, **Önerilene dön** ise "Yaprak Sarma Defender" adını geri yükler.
+Ana sayfadaki "Site adını kendin belirle" alanına istediğin adı yaz. Önizleme ve üst başlık anında güncellenir; **Kaydet** seçimi bu tarayıcıya saklar, **Önerilene dön** ise "Enderun Oyun" adını geri yükler.
 
 ## Windows uygulaması
 
