@@ -42,6 +42,8 @@ npm start
 
 Ardından `http://127.0.0.1:3000/noktaapp/` adresini aç. Yerel sunucu yalnızca statik dosyaları sunar; mesaj API'si yoktur. GitHub Pages dağıtımında ana sayfa korunur ve Nokta `https://fehmicecen40-bit.github.io/enderun-studentgame-online/noktaapp/` adresinde yayımlanır. Depodaki özel alan adı `enderun-studentgame-online.com` DNS'i şu anda çözümlenemediği için doğrulanmış paylaşım adresi GitHub Pages adresidir.
 
-Uygulamadaki gruplar şu an yereldir; üye adları ve mesajlar başka cihazlara gönderilmez. Görüntülü arama düğmesi yalnızca bu cihazın kamera/mikrofon önizlemesini açar. Gerçek grup sohbeti ve cihazlar arası arama için kullanıcı tarafından işletilen, herkese açık HTTPS sunucusu gerekir; statik önizleme sunucusu bu özellikleri sağlamaz.
+Ad ve kullanıcı adı uygulama profilinde gösterilir. Sohbetlerini başka cihaza taşımak için Ayarlar'dan şifreli aktarım dosyası indirip diğer cihazda içe aktar; iki cihazda da aynı 3 haneli aktarım kodunu gir. Kod normal kullanımda veya girişte kullanılmaz ve sunucuya gönderilmez. Üç hane zayıf olduğundan aktarım dosyasını özel ve güvenli tut; içe aktarma mevcut yerel sohbetleri değiştirir. Otomatik eşitleme yoktur.
+
+Uygulamadaki gruplar şu an yereldir; üye adları ve mesajlar başka cihazlara gönderilmez. Görüntülü arama düğmesi yalnızca bu cihazın kamera/mikrofon önizlemesini açar. Gerçek grup sohbeti ve cihazlar arası arama için kullanıcı tarafından işletilen, herkese açık HTTPS sunucusu gerekir; GitHub Pages yalnızca ücretsiz statik site barındırır ve kullanıcıya ait bir sohbet sunucusu değildir.
 
 Emoji arayüzü [emoji-picker-element](https://github.com/nolanlawson/emoji-picker-element) ve [emoji-picker-element-data](https://github.com/nolanlawson/emoji-picker-element-data) kullanır. İlgili Apache-2.0 lisansları `noktaapp/vendor/` içinde tutulur.
