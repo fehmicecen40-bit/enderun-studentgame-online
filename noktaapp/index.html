@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#061e18">
   <meta name="description" content="Nokta, cihazında çalışan özel ve yerel not uygulaması.">
   <title>Nokta — Sohbet</title>
+  <link rel="canonical" href="https://fehmicecen40-bit.github.io/enderun-studentgame-online/noktaapp/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -367,6 +368,9 @@
     }
     .profile-dialog h2 { margin: 0 0 5px; font-size: 20px; }
     .profile-dialog p { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .qr-code { display: grid; place-items: center; min-height: 240px; padding: 12px; border-radius: 12px; background: white; }
+    .qr-code svg { display: block; width: min(100%, 300px); height: auto; }
+    .qr-url { display: block; margin-top: 12px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
     .new-chat-form { display: grid; gap: 10px; text-align: left; }
     .new-chat-form label { color: #526058; font-size: 12px; font-weight: 700; }
     .new-chat-form input { height: 44px; padding: 0 12px; border: 1px solid #dfe6de; border-radius: 10px; outline: 0; font: inherit; }
@@ -425,6 +429,13 @@
       <button class="friend-action" type="submit">Oluştur</button>
     </form>
   </dialog>
+  <dialog class="profile-dialog" id="qr-dialog" aria-labelledby="qr-title">
+    <button class="profile-close" id="qr-close" type="button" aria-label="Kapat">×</button>
+    <h2 id="qr-title">Nokta site QR kodu</h2>
+    <p>Telefonun kamerasıyla tarayarak Nokta sitesini aç.</p>
+    <div class="qr-code" id="qr-code"></div>
+    <a class="qr-url" id="qr-url" href="https://fehmicecen40-bit.github.io/enderun-studentgame-online/noktaapp/">https://fehmicecen40-bit.github.io/enderun-studentgame-online/noktaapp/</a>
+  </dialog>
   <div class="app-shell" id="app-shell">
     <aside class="sidebar" aria-label="Kişiler ve sohbetler">
       <header class="sidebar-header">
@@ -448,6 +459,9 @@
           </button>
           <button class="icon-btn" id="new-group-button" type="button" aria-label="Grup kur" title="Grup kur">
             <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h1.4a4.8 4.8 0 0 1 4.8 4.8V19M17 8v6M14 11h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <button class="icon-btn" id="show-qr-button" type="button" aria-label="Site QR kodu" title="Site QR kodu">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14v2M19 19h2M14 19v2M17 19v2M19 17h2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
           </button>
           <button class="icon-btn" type="button" aria-label="Menü" title="Menü">
             <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
@@ -556,6 +570,7 @@
     <video id="local-video" autoplay playsinline muted></video>
     <button class="end-call-button" id="end-call-button" type="button">Kamerayı kapat</button>
   </dialog>
+  <script src="./vendor/qrcode-generator/qrcode.js"></script>
   <script>
     const appShell = document.querySelector('#app-shell');
     const chatList = document.querySelector('#chat-list');
@@ -570,6 +585,9 @@
     const newChatDialog = document.querySelector('#new-chat-dialog');
     const newChatForm = document.querySelector('#new-chat-form');
     const newChatName = document.querySelector('#new-chat-name');
+    const qrDialog = document.querySelector('#qr-dialog');
+    const qrContainer = document.querySelector('#qr-code');
+    const qrUrl = document.querySelector('#qr-url');
     const newGroupDialog = document.querySelector('#new-group-dialog');
     const newGroupForm = document.querySelector('#new-group-form');
     const newGroupName = document.querySelector('#new-group-name');
@@ -599,6 +617,27 @@
     let threads = [];
     let transferMode = null;
     let transferFile = null;
+
+    document.querySelector('#show-qr-button').addEventListener('click', () => {
+      try {
+        const siteUrl = document.querySelector('link[rel="canonical"]').href;
+        const code = window.qrcode(0, 'M');
+        code.addData(siteUrl);
+        code.make();
+        qrContainer.innerHTML = code.createSvgTag(6, 4, 'Nokta web sitesi', 'Nokta site QR kodu');
+        qrUrl.href = siteUrl;
+        qrUrl.textContent = siteUrl;
+        qrDialog.showModal();
+      } catch (error) {
+        console.error('Site QR kodu oluşturulamadı:', error);
+        qrContainer.textContent = 'QR kodu oluşturulamadı.';
+        qrDialog.showModal();
+      }
+    });
+    document.querySelector('#qr-close').addEventListener('click', () => qrDialog.close());
+    qrDialog.addEventListener('click', event => {
+      if (event.target === qrDialog) qrDialog.close();
+    });
 
     localStorage.removeItem('nokta-token');
     Object.keys(localStorage).forEach(key => {

@@ -1,9 +1,10 @@
-const CACHE_NAME = 'noktaapp-v2';
+const CACHE_NAME = 'noktaapp-v3';
 const ASSETS = [
   './',
   './index.html',
   './favicon.svg',
   './manifest.webmanifest',
+  './vendor/qrcode-generator/qrcode.js',
   './vendor/emoji-picker-element/index.js',
   './vendor/emoji-picker-element/picker.js',
   './vendor/emoji-picker-element/database.js',
