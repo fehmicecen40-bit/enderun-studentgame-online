@@ -42,6 +42,14 @@ npm start
 
 Ardından `http://127.0.0.1:3000/noktaapp/` adresini aç. Yerel sunucu yalnızca statik dosyaları sunar; mesaj API'si yoktur. GitHub Pages dağıtımında ana sayfa korunur ve Nokta `https://fehmicecen40-bit.github.io/enderun-studentgame-online/noktaapp/` adresinde yayımlanır. Depodaki özel alan adı `enderun-studentgame-online.com` DNS'i şu anda çözümlenemediği için doğrulanmış paylaşım adresi GitHub Pages adresidir.
 
-Uygulamadaki gruplar şu an yereldir; üye adları ve mesajlar başka cihazlara gönderilmez. Görüntülü arama düğmesi yalnızca bu cihazın kamera/mikrofon önizlemesini açar. Gerçek grup sohbeti ve cihazlar arası arama için kullanıcı tarafından işletilen, herkese açık HTTPS sunucusu gerekir; statik önizleme sunucusu bu özellikleri sağlamaz.
+Ad ve kullanıcı adı uygulama profilinde gösterilir. Ayarlar'dan dokuz harf/rakamlı hesap kodunu kendin seçebilir veya üretebilirsin. Kullanılmış kodlar bu tarayıcıda tekrar seçilemez; kod ve profil yalnızca bu cihazda saklanır. "Başkasının kodu" alanı dokuz karakterli biçimi kontrol eder, ancak GitHub Pages kullanıcılar arasında arama yapamaz. Bu sürümde kodlar küresel olarak benzersiz değildir ve sohbet başlatmaz.
+
+Ayarlardaki site adı ekranın sol üstünde ve tarayıcı sekmesinin başlığında gösterilir.
+
+Sohbet sayfasındaki QR düğmesi herkese açık Nokta web adresini kodlar; telefondan tarayarak siteyi açabilirsin. QR üreticisi yerel olarak sunulur.
+
+Profil ve sohbet aktarımı veya içe aktarma özelliği yoktur; veriler bu cihazın tarayıcısında kalır. Uygulamada yönetici hesabı ya da yönetici rolü bulunmaz.
+
+Uygulamadaki gruplar şu an yereldir; üye adları ve mesajlar başka cihazlara gönderilmez. Görüntülü arama düğmesi yalnızca bu cihazın kamera/mikrofon önizlemesini açar. Gerçek grup sohbeti ve cihazlar arası arama için kullanıcı tarafından işletilen, herkese açık HTTPS sunucusu gerekir; GitHub Pages yalnızca ücretsiz statik site barındırır ve kullanıcıya ait bir sohbet sunucusu değildir.
 
 Emoji arayüzü [emoji-picker-element](https://github.com/nolanlawson/emoji-picker-element) ve [emoji-picker-element-data](https://github.com/nolanlawson/emoji-picker-element-data) kullanır. İlgili Apache-2.0 lisansları `noktaapp/vendor/` içinde tutulur.
