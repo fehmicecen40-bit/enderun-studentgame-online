@@ -454,7 +454,7 @@
               <circle cx="15.3" cy="10.3" r=".35" fill="#c8ff67"/>
             </svg>
           </span>
-          <span class="brand-copy"><span>Nokta</span><span class="account-code-label" id="account-code-display">Kod: ayarlardan oluştur</span><span class="local-only" id="brand-address">noktaapp · bu cihaz</span></span>
+          <span class="brand-copy"><span id="site-display-name">Nokta</span><span class="account-code-label" id="account-code-display">Kod: ayarlardan oluştur</span><span class="local-only" id="brand-address">noktaapp · bu cihaz</span></span>
         </div>
         <div class="header-actions">
           <button class="icon-btn" id="new-chat-button" type="button" aria-label="Yeni yerel sohbet" title="Yeni yerel sohbet">
@@ -537,9 +537,12 @@
     <button class="profile-close" id="settings-close" type="button" aria-label="Kapat">×</button>
     <h2 id="settings-title">Ayarlar</h2>
     <p>Profilin ve dokuz karakterli kodun yalnızca bu cihazda saklanır. Kod yalnızca bu tarayıcıda benzersiz kontrol edilir; başka cihazlardaki profilleri bulamaz.</p>
-    <form class="new-chat-form" id="settings-form">
-      <label for="address-name-input">Adres adı</label>
+    <form class="new-chat-form" id="site-name-form">
+      <label for="address-name-input">Ekranda görünen site adı</label>
       <input id="address-name-input" maxlength="32" required autocomplete="off">
+      <button type="submit">Site adını uygula</button>
+    </form>
+    <form class="new-chat-form" id="settings-form" style="margin-top:16px">
       <label for="profile-name-input">Ad</label>
       <input id="profile-name-input" maxlength="60" required autocomplete="name">
       <label for="profile-username-input">Kullanıcı adı</label>
@@ -597,6 +600,7 @@
     const newGroupName = document.querySelector('#new-group-name');
     const newGroupMembers = document.querySelector('#new-group-members');
     const settingsDialog = document.querySelector('#settings-dialog');
+    const siteNameForm = document.querySelector('#site-name-form');
     const settingsForm = document.querySelector('#settings-form');
     const addressNameInput = document.querySelector('#address-name-input');
     const profileNameInput = document.querySelector('#profile-name-input');
@@ -889,6 +893,8 @@
     }
 
     const addressName = localStorage.getItem(addressNameKey) || 'noktaapp';
+    document.querySelector('#site-display-name').textContent = addressName;
+    document.title = addressName + ' — Sohbet';
     document.querySelector('#brand-address').textContent = addressName + ' · yalnızca bu cihazda';
     addressNameInput.value = addressName;
     let profile = null;
@@ -918,15 +924,27 @@
     settingsDialog.addEventListener('click', event => {
       if (event.target === settingsDialog) settingsDialog.close();
     });
-    settingsForm.addEventListener('submit', event => {
+    siteNameForm.addEventListener('submit', event => {
       event.preventDefault();
       const addressName = addressNameInput.value.trim();
+      if (!addressName) return;
+      localStorage.setItem(addressNameKey, addressName);
+      document.querySelector('#site-display-name').textContent = addressName;
+      document.title = addressName + ' — Sohbet';
+      document.querySelector('#brand-address').textContent = addressName + ' · yalnızca bu cihazda';
+      settingsDialog.close();
+    });
+    settingsForm.addEventListener('submit', event => {
+      event.preventDefault();
       const name = profileNameInput.value.trim();
       const username = profileUsernameInput.value.trim();
       const accountCode = profileCodeInput.value.trim().toUpperCase();
       profileCodeInput.value = accountCode;
       profileCodeError.hidden = true;
-      if (!addressName || !name || !username || !accountCodePattern.test(accountCode)) return;
+      profileNameInput.setCustomValidity(name ? '' : 'Adını gir.');
+      profileUsernameInput.setCustomValidity(username ? '' : 'Kullanıcı adını gir.');
+      profileCodeInput.setCustomValidity(accountCodePattern.test(accountCode) ? '' : '9 harf veya rakamdan oluşan kod gir.');
+      if (!settingsForm.reportValidity()) return;
       const usedCodes = readUsedCodes();
       if (usedCodes.includes(accountCode) && accountCode !== profile?.accountCode) {
         profileCodeError.textContent = 'Bu yazı kullanılmış. Başka yazı gir.';
@@ -940,8 +958,6 @@
       usedCodes.push(accountCode);
       localStorage.setItem(usedCodesKey, JSON.stringify([...new Set(usedCodes)]));
       localStorage.setItem(profileKey, JSON.stringify(profile));
-      localStorage.setItem(addressNameKey, addressName);
-      document.querySelector('#brand-address').textContent = addressName + ' · yalnızca bu cihazda';
       document.querySelector('#profile-display-name').textContent = name;
       document.querySelector('#profile-username').textContent = '@' + username;
       document.querySelector('#profile-avatar').textContent = initials(name);

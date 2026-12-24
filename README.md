@@ -44,6 +44,8 @@ Ardından `http://127.0.0.1:3000/noktaapp/` adresini aç. Yerel sunucu yalnızca
 
 Ad ve kullanıcı adı uygulama profilinde gösterilir. Ayarlar'dan dokuz harf/rakamlı hesap kodunu kendin seçebilir veya üretebilirsin. Kullanılmış kodlar bu tarayıcıda tekrar seçilemez; kod ve profil yalnızca bu cihazda saklanır. "Başkasının kodu" alanı dokuz karakterli biçimi kontrol eder, ancak GitHub Pages kullanıcılar arasında arama yapamaz. Bu sürümde kodlar küresel olarak benzersiz değildir ve sohbet başlatmaz.
 
+Ayarlardaki site adı ekranın sol üstünde ve tarayıcı sekmesinin başlığında gösterilir.
+
 Sohbet sayfasındaki QR düğmesi herkese açık Nokta web adresini kodlar; telefondan tarayarak siteyi açabilirsin. QR üreticisi yerel olarak sunulur.
 
 Sohbetlerini başka cihaza taşımak için Ayarlar'dan şifreli aktarım dosyası indirip diğer cihazda içe aktar; iki cihazda da aynı 3 haneli aktarım kodunu gir. Kod normal kullanımda veya girişte kullanılmaz ve sunucuya gönderilmez. Üç hane zayıf olduğundan aktarım dosyasını özel ve güvenli tut; içe aktarma mevcut yerel sohbetleri değiştirir. Otomatik eşitleme yoktur.
