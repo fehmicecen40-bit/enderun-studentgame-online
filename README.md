@@ -42,7 +42,9 @@ npm start
 
 Ardından `http://127.0.0.1:3000/noktaapp/` adresini aç. Yerel sunucu yalnızca statik dosyaları sunar; mesaj API'si yoktur. GitHub Pages dağıtımında ana sayfa korunur ve Nokta `https://fehmicecen40-bit.github.io/enderun-studentgame-online/noktaapp/` adresinde yayımlanır. Depodaki özel alan adı `enderun-studentgame-online.com` DNS'i şu anda çözümlenemediği için doğrulanmış paylaşım adresi GitHub Pages adresidir.
 
-Ad ve kullanıcı adı uygulama profilinde gösterilir. Sohbetlerini başka cihaza taşımak için Ayarlar'dan şifreli aktarım dosyası indirip diğer cihazda içe aktar; iki cihazda da aynı 3 haneli aktarım kodunu gir. Kod normal kullanımda veya girişte kullanılmaz ve sunucuya gönderilmez. Üç hane zayıf olduğundan aktarım dosyasını özel ve güvenli tut; içe aktarma mevcut yerel sohbetleri değiştirir. Otomatik eşitleme yoktur.
+Ad ve kullanıcı adı uygulama profilinde gösterilir. Ayarlar'dan dokuz harf/rakamlı hesap kodunu kendin seçebilir veya üretebilirsin. Kullanılmış kodlar bu tarayıcıda tekrar seçilemez; kod ve profil yalnızca bu cihazda saklanır. "Başkasının kodu" alanı dokuz karakterli biçimi kontrol eder, ancak GitHub Pages kullanıcılar arasında arama yapamaz. Bu sürümde kodlar küresel olarak benzersiz değildir ve sohbet başlatmaz.
+
+Sohbetlerini başka cihaza taşımak için Ayarlar'dan şifreli aktarım dosyası indirip diğer cihazda içe aktar; iki cihazda da aynı 3 haneli aktarım kodunu gir. Kod normal kullanımda veya girişte kullanılmaz ve sunucuya gönderilmez. Üç hane zayıf olduğundan aktarım dosyasını özel ve güvenli tut; içe aktarma mevcut yerel sohbetleri değiştirir. Otomatik eşitleme yoktur.
 
 Uygulamadaki gruplar şu an yereldir; üye adları ve mesajlar başka cihazlara gönderilmez. Görüntülü arama düğmesi yalnızca bu cihazın kamera/mikrofon önizlemesini açar. Gerçek grup sohbeti ve cihazlar arası arama için kullanıcı tarafından işletilen, herkese açık HTTPS sunucusu gerekir; GitHub Pages yalnızca ücretsiz statik site barındırır ve kullanıcıya ait bir sohbet sunucusu değildir.
 
