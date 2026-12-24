@@ -48,7 +48,7 @@ Ayarlardaki site adı ekranın sol üstünde ve tarayıcı sekmesinin başlığ�
 
 Sohbet sayfasındaki QR düğmesi herkese açık Nokta web adresini kodlar; telefondan tarayarak siteyi açabilirsin. QR üreticisi yerel olarak sunulur.
 
-Sohbetlerini başka cihaza taşımak için Ayarlar'dan şifreli aktarım dosyası indirip diğer cihazda içe aktar; iki cihazda da aynı 3 haneli aktarım kodunu gir. Kod normal kullanımda veya girişte kullanılmaz ve sunucuya gönderilmez. Üç hane zayıf olduğundan aktarım dosyasını özel ve güvenli tut; içe aktarma mevcut yerel sohbetleri değiştirir. Otomatik eşitleme yoktur.
+Profil ve sohbet aktarımı veya içe aktarma özelliği yoktur; veriler bu cihazın tarayıcısında kalır. Uygulamada yönetici hesabı ya da yönetici rolü bulunmaz.
 
 Uygulamadaki gruplar şu an yereldir; üye adları ve mesajlar başka cihazlara gönderilmez. Görüntülü arama düğmesi yalnızca bu cihazın kamera/mikrofon önizlemesini açar. Gerçek grup sohbeti ve cihazlar arası arama için kullanıcı tarafından işletilen, herkese açık HTTPS sunucusu gerekir; GitHub Pages yalnızca ücretsiz statik site barındırır ve kullanıcıya ait bir sohbet sunucusu değildir.
 

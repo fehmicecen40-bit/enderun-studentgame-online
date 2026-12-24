@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noktaapp-v3';
+const CACHE_NAME = 'noktaapp-v4';
 const ASSETS = [
   './',
   './index.html',

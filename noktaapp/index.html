@@ -444,14 +444,8 @@
       <header class="sidebar-header">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 3.2c-4.9 0-8.2 3.3-8.2 8.2 0 5.1 3.7 8.6 8.2 8.6 4.8 0 8.2-3.5 8.2-8.6 0-4.9-3.3-8.2-8.2-8.2Z" fill="#c8ff67" stroke="#061e18" stroke-width="1.2"/>
-              <path d="M8.6 3.3 7.2.9M15.4 3.3l1.4-2.4M12 3.2V1" stroke="#061e18" stroke-width="1.1" stroke-linecap="round"/>
-              <circle cx="8.4" cy="10.6" r="1.25" fill="#061e18"/>
-              <circle cx="15.6" cy="10.6" r="1.25" fill="#061e18"/>
-              <circle cx="12" cy="14.2" r="1.55" fill="#061e18"/>
-              <circle cx="8.1" cy="10.3" r=".35" fill="#c8ff67"/>
-              <circle cx="15.3" cy="10.3" r=".35" fill="#c8ff67"/>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 4h11v3H10v5h7v3h-7v5h8v3H7V4Z" fill="#c8ff67" stroke="#061e18" stroke-width=".7" stroke-linejoin="round"/>
             </svg>
           </span>
           <span class="brand-copy"><span id="site-display-name">Nokta</span><span class="account-code-label" id="account-code-display">Kod: ayarlardan oluştur</span><span class="local-only" id="brand-address">noktaapp · bu cihaz</span></span>
@@ -552,22 +546,6 @@
       <p id="profile-code-error" role="alert" hidden></p>
       <button type="submit">Kaydet</button>
     </form>
-    <div class="new-chat-form" style="margin-top:16px">
-      <button id="export-account-button" type="button">Hesabı aktar (bu cihazdan)</button>
-      <button id="import-account-button" type="button">Hesabı aktar (bu cihaza)</button>
-      <input id="import-account-file" type="file" accept="application/json,.json" hidden>
-    </div>
-  </dialog>
-  <dialog class="profile-dialog" id="transfer-dialog" aria-labelledby="transfer-title">
-    <button class="profile-close" id="transfer-close" type="button" aria-label="Kapat">×</button>
-    <h2 id="transfer-title">Hesap aktarımı</h2>
-    <p id="transfer-description">Aynı 3 haneli kodu diğer cihazda kullan.</p>
-    <form class="new-chat-form" id="transfer-form">
-      <label for="transfer-code">3 haneli aktarım kodu</label>
-      <input id="transfer-code" type="password" maxlength="3" inputmode="numeric" pattern="[0-9]{3}" required autocomplete="one-time-code">
-      <p id="transfer-error" role="alert" hidden></p>
-      <button id="transfer-submit" type="submit">Devam et</button>
-    </form>
   </dialog>
   <dialog class="profile-dialog video-dialog" id="video-call-dialog" aria-labelledby="video-call-title">
     <button class="profile-close" id="video-call-close" type="button" aria-label="Kapat">×</button>
@@ -610,11 +588,6 @@
     const otherCodeForm = document.querySelector('#other-code-form');
     const otherCodeInput = document.querySelector('#other-code-input');
     const otherCodeResult = document.querySelector('#other-code-result');
-    const transferDialog = document.querySelector('#transfer-dialog');
-    const transferForm = document.querySelector('#transfer-form');
-    const transferCode = document.querySelector('#transfer-code');
-    const transferError = document.querySelector('#transfer-error');
-    const importAccountFile = document.querySelector('#import-account-file');
     const videoCallDialog = document.querySelector('#video-call-dialog');
     const localVideo = document.querySelector('#local-video');
     const videoCallStatus = document.querySelector('#video-call-status');
@@ -623,8 +596,6 @@
     const usedCodesKey = 'nokta-used-account-codes-v1';
     let activeThreadId = null;
     let threads = [];
-    let transferMode = null;
-    let transferFile = null;
 
     document.querySelector('#show-qr-button').addEventListener('click', () => {
       try {
@@ -992,165 +963,6 @@
         return;
       }
       otherCodeResult.textContent = 'Bu kod bu cihazda bulunamadı. GitHub Pages kullanıcılar arasında arama yapamaz.';
-    });
-
-    function toBase64(bytes) {
-      let binary = '';
-      bytes.forEach(byte => { binary += String.fromCharCode(byte); });
-      return btoa(binary);
-    }
-
-    function fromBase64(value) {
-      return Uint8Array.from(atob(value), character => character.charCodeAt(0));
-    }
-
-    async function deriveTransferKey(code, salt) {
-      const material = await crypto.subtle.importKey(
-        'raw',
-        new TextEncoder().encode(code),
-        'PBKDF2',
-        false,
-        ['deriveKey']
-      );
-      return crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' },
-        material,
-        { name: 'AES-GCM', length: 256 },
-        false,
-        ['encrypt', 'decrypt']
-      );
-    }
-
-    function openTransferDialog(mode) {
-      transferMode = mode;
-      transferCode.value = '';
-      transferError.hidden = true;
-      transferError.textContent = '';
-      document.querySelector('#transfer-title').textContent =
-        mode === 'export' ? 'Hesabı bu cihazdan aktar' : 'Hesabı bu cihaza aktar';
-      document.querySelector('#transfer-description').textContent =
-        mode === 'export'
-          ? '3 haneli bir kod belirle. Aktarım dosyasını diğer cihazına güvenli biçimde taşı ve aynı kodu orada gir.'
-          : 'Diğer cihazdan aldığın aktarım dosyasını ve orada belirlediğin 3 haneli kodu kullan.';
-      document.querySelector('#transfer-submit').textContent =
-        mode === 'export' ? 'Şifreli dosyayı indir' : 'Dosyayı aktar';
-      transferDialog.showModal();
-      transferCode.focus();
-    }
-
-    document.querySelector('#export-account-button').addEventListener('click', () => openTransferDialog('export'));
-    document.querySelector('#import-account-button').addEventListener('click', () => importAccountFile.click());
-    document.querySelector('#transfer-close').addEventListener('click', () => transferDialog.close());
-    transferDialog.addEventListener('click', event => {
-      if (event.target === transferDialog) transferDialog.close();
-    });
-    importAccountFile.addEventListener('change', () => {
-      transferFile = importAccountFile.files[0] || null;
-      importAccountFile.value = '';
-      if (!transferFile) return;
-      if (transferFile.size > 10 * 1024 * 1024) {
-        window.alert('Aktarım dosyası 10 MB sınırını aşıyor.');
-        transferFile = null;
-        return;
-      }
-      openTransferDialog('import');
-    });
-
-    transferForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      const code = transferCode.value;
-      if (!/^\d{3}$/.test(code)) {
-        transferCode.setCustomValidity('Aktarım kodu tam olarak 3 rakam olmalı.');
-        transferCode.reportValidity();
-        return;
-      }
-      transferCode.setCustomValidity('');
-      transferError.hidden = true;
-      try {
-        if (transferMode === 'export') {
-          const currentProfile = JSON.parse(localStorage.getItem(profileKey) || 'null');
-          if (
-            !currentProfile ||
-            typeof currentProfile.name !== 'string' ||
-            typeof currentProfile.username !== 'string' ||
-            typeof currentProfile.accountCode !== 'string'
-          ) {
-            throw new Error('Önce ayarlardan ad ve kullanıcı adını kaydet.');
-          }
-          const salt = crypto.getRandomValues(new Uint8Array(16));
-          const iv = crypto.getRandomValues(new Uint8Array(12));
-          const key = await deriveTransferKey(code, salt);
-          const payload = JSON.stringify({
-            version: 1,
-            profile: {
-              name: currentProfile.name,
-              username: currentProfile.username,
-              accountCode: currentProfile.accountCode
-            },
-            threads: JSON.parse(localStorage.getItem(storageKey) || '[]')
-          });
-          const ciphertext = await crypto.subtle.encrypt(
-            { name: 'AES-GCM', iv },
-            key,
-            new TextEncoder().encode(payload)
-          );
-          const transfer = {
-            format: 'nokta-encrypted-transfer-v1',
-            salt: toBase64(salt),
-            iv: toBase64(iv),
-            ciphertext: toBase64(new Uint8Array(ciphertext))
-          };
-          const link = document.createElement('a');
-          link.href = URL.createObjectURL(new Blob([JSON.stringify(transfer)], { type: 'application/json' }));
-          link.download = 'nokta-account-transfer.json';
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-          transferDialog.close();
-        } else if (transferMode === 'import' && transferFile) {
-          const transfer = JSON.parse(await transferFile.text());
-          if (transfer.format !== 'nokta-encrypted-transfer-v1') {
-            throw new Error('Aktarım dosyasının biçimi desteklenmiyor.');
-          }
-          const salt = fromBase64(transfer.salt);
-          const iv = fromBase64(transfer.iv);
-          const key = await deriveTransferKey(code, salt);
-          const plaintext = await crypto.subtle.decrypt(
-            { name: 'AES-GCM', iv },
-            key,
-            fromBase64(transfer.ciphertext)
-          );
-          const data = JSON.parse(new TextDecoder().decode(plaintext));
-          if (
-            data.version !== 1 ||
-            !data.profile ||
-            typeof data.profile.name !== 'string' ||
-            typeof data.profile.username !== 'string' ||
-            !Array.isArray(data.threads)
-          ) {
-            throw new Error('Aktarım dosyasındaki hesap bilgileri geçersiz.');
-          }
-          const importedCode = typeof data.profile.accountCode === 'string' &&
-            accountCodePattern.test(data.profile.accountCode)
-            ? data.profile.accountCode
-            : makeUniqueCode();
-          const currentProfile = JSON.parse(localStorage.getItem(profileKey) || 'null');
-          if (readUsedCodes().includes(importedCode) && currentProfile?.accountCode !== importedCode) {
-            throw new Error('Bu 9 karakterli kod bu cihazda zaten kullanılmış.');
-          }
-          if (!window.confirm('Bu cihazdaki yerel hesap ve sohbetler aktarılacak hesapla değiştirilsin mi?')) return;
-          data.profile.accountCode = importedCode;
-          const usedCodes = readUsedCodes();
-          usedCodes.push(importedCode);
-          localStorage.setItem(usedCodesKey, JSON.stringify([...new Set(usedCodes)]));
-          localStorage.setItem(profileKey, JSON.stringify(data.profile));
-          localStorage.setItem(storageKey, JSON.stringify(data.threads));
-          location.reload();
-        }
-      } catch (error) {
-        console.error('Hesap aktarımı tamamlanamadı:', error);
-        transferError.textContent = 'Kod yanlış, dosya geçersiz veya aktarım başarısız oldu.';
-        transferError.hidden = false;
-      }
     });
 
     async function endLocalVideo() {
